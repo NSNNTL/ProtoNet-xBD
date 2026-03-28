@@ -1,0 +1,23 @@
+# ProtoNet xBD — 10-shot episodic training configuration
+data_root: /data/xbd_processed/
+patch_size: 128
+num_workers: 4
+
+n_way:              4
+k_shot:             10
+n_query:            15
+episodes_per_epoch: 64
+
+encoder:       resnet34
+pretrained:    true
+embedding_dim: 512
+dropout:       0.3
+distance:      euclidean
+use_diff:      true
+
+lr:                 0.001
+backbone_lr_factor: 0.1
+weight_decay:       0.0001
+
+epochs:     200
+output_dir: ./checkpoints/protonet_10shot/

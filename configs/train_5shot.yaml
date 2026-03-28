@@ -1,0 +1,30 @@
+# ProtoNet xBD — 5-shot episodic training configuration
+# Usage: python training/train.py --config configs/train_5shot.yaml
+
+# ── Data ──────────────────────────────────────────────────────────────────────
+data_root: /data/xbd_processed/
+patch_size: 128
+num_workers: 4
+
+# ── Episode sampling ──────────────────────────────────────────────────────────
+n_way:              4      # all 4 damage classes
+k_shot:             5      # support examples per class
+n_query:            15     # query examples per class
+episodes_per_epoch: 64     # batches per epoch
+
+# ── Model ─────────────────────────────────────────────────────────────────────
+encoder:       resnet34
+pretrained:    true
+embedding_dim: 512
+dropout:       0.3
+distance:      euclidean   # euclidean | cosine
+use_diff:      true        # include |h_post - h_pre| fusion term
+
+# ── Optimizer ─────────────────────────────────────────────────────────────────
+lr:                 0.001
+backbone_lr_factor: 0.1    # backbone lr = lr * this
+weight_decay:       0.0001
+
+# ── Training ──────────────────────────────────────────────────────────────────
+epochs:     200
+output_dir: ./checkpoints/protonet_5shot/

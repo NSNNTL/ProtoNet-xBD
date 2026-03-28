@@ -1,0 +1,30 @@
+# ProtoNet xBD — Full-supervised training configuration
+# Usage: python training/train.py --config configs/train_fullsup.yaml
+
+# ── Data ──────────────────────────────────────────────────────────────────────
+data_root: /data/xbd_processed/
+patch_size: 128
+num_workers: 4
+
+# ── Episode sampling ──────────────────────────────────────────────────────────
+n_way:              4
+k_shot:             50     # large support set (full-supervised regime)
+n_query:            15
+episodes_per_epoch: 64
+
+# ── Model ─────────────────────────────────────────────────────────────────────
+encoder:       resnet34
+pretrained:    true
+embedding_dim: 512
+dropout:       0.3
+distance:      euclidean
+use_diff:      true
+
+# ── Optimizer ─────────────────────────────────────────────────────────────────
+lr:                 0.001
+backbone_lr_factor: 0.1
+weight_decay:       0.0001
+
+# ── Training ──────────────────────────────────────────────────────────────────
+epochs:     200
+output_dir: ./checkpoints/protonet_full/
